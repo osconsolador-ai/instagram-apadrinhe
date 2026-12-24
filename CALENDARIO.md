@@ -1,6 +1,6 @@
 # Próximas publicações – Apadrinhe a Educação
 
-Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em 22/12/2026 21:58
+Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em 23/12/2026 22:07
 
 ## 15/10 (quinta) · Post único
 
@@ -281,7 +281,7 @@ Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em
 
 ## 23/12 (quarta) · Carrossel · 3 slides
 
-**🗓️ Agendado**
+**✅ Publicado** · [ver no Instagram](https://www.instagram.com/p/DhT_C8WBTHj/)
 
 <img src="posts/2026-12-23_custo_real_R750_slide1.jpg" width="180"> <img src="posts/2026-12-23_custo_real_R750_slide2.jpg" width="180"> <img src="posts/2026-12-23_custo_real_R750_slide3.jpg" width="180">
 
