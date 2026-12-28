@@ -1,6 +1,6 @@
 # Próximas publicações – Apadrinhe a Educação
 
-Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em 26/12/2026 21:19
+Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em 27/12/2026 21:31
 
 ## 15/10 (quinta) · Post único
 
