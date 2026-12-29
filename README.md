@@ -1,6 +1,6 @@
 # Publicação automática – Apadrinhe a Educação (@osoconsolador)
 
-Todo dia às 18h de Brasília, o GitHub publica no Instagram o post do dia, com a legenda certa.
+Nos dias com post, a partir das 15h de Brasília, o GitHub publica no Instagram o post do dia, com a legenda certa.
 
 👉 **[Ver as próximas publicações (imagens + legendas)](CALENDARIO.md)**
 

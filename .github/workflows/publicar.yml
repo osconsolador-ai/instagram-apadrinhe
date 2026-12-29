@@ -2,7 +2,12 @@ name: Publicar no Instagram
 
 on:
   schedule:
-    - cron: "0 21 * * *"   # 21h UTC = 18h em Brasília (pode atrasar alguns minutos)
+    # O GitHub costuma atrasar (às vezes horas). Por isso há 3 disparos: 15h, 16h e 17h de Brasília.
+    # O post do dia só sai uma vez (o publicar.py confere publicados.json); se tudo atrasar
+    # para depois da meia-noite, o robô publica o post pendente de ontem até as 6h.
+    - cron: "17 18 * * *"   # 15h17 em Brasília
+    - cron: "17 19 * * *"   # 16h17 em Brasília
+    - cron: "17 20 * * *"   # 17h17 em Brasília
   workflow_dispatch:
     inputs:
       data:

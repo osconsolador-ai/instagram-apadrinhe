@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -42,7 +42,7 @@ INTERVALO_TENTATIVAS = 5 * 60
 VALOR_ERRADO = re.compile(r"R\$\s*35\b")
 
 ARQUIVO = re.compile(r"^(\d{4}-\d{2}-\d{2})_(.+?)(?:_slide(\d+))?\.jpg$", re.IGNORECASE)
-TITULO = re.compile(r"^##\s+(?:RESERVA\s*[–-]\s*)?(\d{2})/(\d{2})\b")
+TITULO = re.compile(r"^##\s+(?:RESERVA\s*[–-]\s*)?(\d{2})/(\d{2})(?:/(\d{4}))?\b")
 
 
 def agora():
@@ -73,7 +73,7 @@ def ler_legendas():
             m = TITULO.match(linha)
             if not m:
                 raise SystemExit(f"Título de legenda sem data reconhecível: {linha!r}")
-            atual = f"{ANO}-{m.group(2)}-{m.group(1)}"
+            atual = f"{m.group(3) or ANO}-{m.group(2)}-{m.group(1)}"
             if atual in legendas:
                 raise SystemExit(f"Duas legendas para a mesma data: {atual}")
             linhas = []
@@ -269,12 +269,12 @@ def situacao(data, publicados, pausa):
     if data < hoje:
         return "DATA PASSOU"
     if data == hoje:
-        return "hoje às 18h"
+        return "hoje a partir das 15h"
     return "agendado"
 
 
 ICONES = {"publicado": "✅ Publicado", "pausado": "⏸️ Pausado", "DATA PASSOU": "⚠️ Data passou, não publicado",
-          "hoje às 18h": "🕕 Hoje às 18h", "agendado": "🗓️ Agendado"}
+          "hoje a partir das 15h": "🕒 Hoje, a partir das 15h", "agendado": "🗓️ Agendado"}
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 
 
@@ -284,7 +284,7 @@ def gerar_pagina(entradas):
     linhas = [
         "# Próximas publicações – Apadrinhe a Educação",
         "",
-        f"Instagram @osoconsolador · todos os posts às 18h de Brasília · atualizado em {agora():%d/%m/%Y %H:%M}",
+        f"Instagram @osoconsolador · posts a partir das 15h de Brasília · atualizado em {agora():%d/%m/%Y %H:%M}",
         "",
     ]
     for e in entradas:
@@ -344,6 +344,15 @@ def principal():
         if e["data"] < hoje and e["data"] not in publicados and e["data"] not in pausa:
             aviso(f"{e['data']} já passou e não foi publicado. Não vou publicar sozinho; se quiser, publique à mão.")
 
+    # O GitHub às vezes atrasa horas: se a execução cair de madrugada (antes das 6h),
+    # publica o post de ONTEM que ficou pendente, em vez de pulá-lo.
+    if a.data is None and agora().hour < 6:
+        ontem = (agora() - timedelta(days=1)).date().isoformat()
+        if any(e["data"] == ontem for e in entradas) and ontem not in publicados and ontem not in pausa:
+            alvo = ontem
+            hoje = ontem
+            print(f"Execução atrasada: publicando o post pendente de {ontem}.")
+
     entrada = next((e for e in entradas if e["data"] == alvo), None)
     if alvo < hoje:
         aviso(f"{alvo} já passou. Nada publicado.")
@@ -356,8 +365,8 @@ def principal():
     elif any(p.startswith(alvo) for p in problemas):
         falhou = True
         registrar(f"{alvo}: NÃO publicado por problema no conteúdo: " + "; ".join(p for p in problemas if p.startswith(alvo)))
-    elif a.data is None and agora().hour < 17:
-        print("Ainda não são 18h em Brasília. Nada publicado.")
+    elif a.data is None and agora().hour < 15 and alvo == agora().date().isoformat():
+        print("Ainda não são 15h em Brasília. Nada publicado.")
     else:
         falhou = not publicar_com_tentativas(entrada)
 
