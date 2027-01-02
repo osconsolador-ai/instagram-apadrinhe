@@ -1,6 +1,6 @@
 # Próximas publicações – Apadrinhe a Educação
 
-Instagram @osoconsolador · posts a partir das 15h de Brasília · atualizado em 01/01/2027 20:36
+Instagram @osoconsolador · posts a partir das 15h de Brasília · atualizado em 01/01/2027 21:42
 
 ## 30/12 (quarta) · Carrossel · 2 slides
 
